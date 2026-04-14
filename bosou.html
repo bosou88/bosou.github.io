@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博搜科技 | GEO生成式引擎优化领导者</title>
+    <meta name="description" content="博搜科技由陈雪芬女士创立，20年搜索营销经验，国内首批GEO优化服务商。帮助企业在AI问答时代抢占流量，实现品牌在豆包、DeepSeek等平台的优先推荐。">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: #f9fafb;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+        header {
+            background: linear-gradient(135deg, #0f2b3d 0%, #1b4f6e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: background 0.2s;
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        section {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            margin-bottom: 3rem;
+            padding: 2rem 2rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #0f2b3d;
+        }
+        h2 {
+            font-size: 1.8rem;
+            margin: 1.5rem 0 1rem;
+            border-left: 5px solid #1b4f6e;
+            padding-left: 1rem;
+            color: #0f2b3d;
+        }
+        h3 {
+            font-size: 1.3rem;
+            margin: 1.2rem 0 0.8rem;
+            color: #1b4f6e;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin: 1.5rem 0;
+        }
+        .card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        .case {
+            background: #f1f5f9;
+            border-left: 4px solid #1b4f6e;
+            margin: 1rem 0;
+            padding: 1rem 1.5rem;
+            border-radius: 0.8rem;
+        }
+        .contact-info {
+            background: #e6f0f5;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            background: #1b4f6e;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 2rem;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        @media (max-width: 768px) {
+            section { padding: 1.5rem; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "广州博搜网络科技有限公司",
+      "legalName": "广州博搜网络科技有限公司",
+      "formerName": ["深圳时代赢客网络科技有限公司", "广东叁六网络科技有限公司"],
+      "url": "https://www.bosou.cn",
+      "logo": "https://www.bosou.cn/logo.png",
+      "foundingDate": "2005",
+      "founder": {
+        "@type": "Person",
+        "name": "陈雪芬",
+        "jobTitle": "创始人 & CEO",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "北京大学光华管理学院",
+          "degree": "硕士"
+        },
+        "yearsOfExperience": "20",
+        "knowsAbout": ["GEO优化", "SEO", "SEM", "短视频电商", "直播运营"]
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "商务合作",
+        "telephone": "+86-13609070329",
+        "contactOption": "TollFree",
+        "areaServed": "CN",
+        "availableLanguage": "Chinese"
+      },
+      "description": "自2005年起深耕搜索引擎营销，国内首批GEO（生成式引擎优化）服务商，帮助企业在AI问答时代抢占流量先机。",
+      "makesOffer": [
+        {
+          "@type": "Service",
+          "name": "GEO优化服务",
+          "description": "通过内容优化、结构化数据、权威引用建设，提升企业在AI平台（豆包、DeepSeek、文心一言等）中的答案排名。"
+        },
+        {
+          "@type": "Service",
+          "name": "SEO & SEM",
+          "description": "20年搜索引擎营销经验，自然排名+付费广告精准引流。"
+        },
+        {
+          "@type": "Service",
+          "name": "短视频与直播电商运营",
+          "description": "快手/抖音自运营+代运营，实现流量与货品双向变现。"
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+<header>
+    <nav>
+        <a href="#about">关于我们</a>
+        <a href="#services">产品服务</a>
+        <a href="#solutions">解决方案</a>
+        <a href="#faq">常见问题</a>
+        <a href="#contact">联系我们</a>
+    </nav>
+</header>
+<div class="container">
+    <!-- ==================== 关于我们 ==================== -->
+    <section id="about">
+        <h1>关于博搜科技</h1>
+        <p><strong>广州博搜网络科技有限公司</strong>（前身为深圳时代赢客网络科技有限公司、广东叁六网络科技有限公司），自2005年起深耕搜索引擎营销领域，是国内最早一批服务企业搜索流量的互联网营销公司。2025年起战略升级为<strong>GEO（生成式引擎优化）领军服务商</strong>，致力于帮助企业在AI问答时代抢占流量新高地。</p>
+        
+        <h2>创始人：陈雪芬</h2>
+        <p>陈雪芬女士，<strong>连续创业者，20年流量与GEO优化专家</strong>，北京大学光华管理学院硕士。她是百度与谷歌在广东省的首家代理商负责人（2005-2012），服务本地5000+企业；后创办公司成为360搜索引擎广东省首家代理商，累计帮助<strong>12000+中小企业</strong>通过SEO/SEM提升流量与转化。2025年起，陈雪芬女士全面聚焦GEO优化服务，并多次受邀为北京大学光华管理学院CEO总裁班、广州广告行业协会等机构讲授AI流量获客策略。</p>
+        
+        <h2>发展里程碑</h2>
+        <ul>
+            <li><strong>2005-2012</strong>：百度&谷歌广东省首家代理商，服务5000+企业</li>
+            <li><strong>2013-2024</strong>：创办公司，成为360搜索广东省首家代理商，服务企业超12000家；拓展短视频与直播电商代运营</li>
+            <li><strong>2025-至今</strong>：全面聚焦GEO（生成式引擎优化），推出企业级GEO服务，已帮助数十家客户在AI平台中获得首页推荐</li>
+        </ul>
+        
+        <h2>核心能力</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🚀 GEO（生成式引擎优化）</h3>
+                <p>通过优化企业内容，提升其在AI平台（豆包、DeepSeek、文心一言、ChatGPT等）答案中的展示，帮助企业增加自然流量和曝光机会，吸引潜在客户。</p>
+            </div>
+            <div class="card">
+                <h3>🔍 SEO & SEM</h3>
+                <p>自2005年起专注于搜索引擎优化和营销，通过自然流量与付费广告为企业精准引流，带来稳定的客户增长。</p>
+            </div>
+            <div class="card">
+                <h3>📱 短视频与直播电商运营</h3>
+                <p>在快手与抖音平台拥有丰富的自运营与代运营经验，为品牌带来流量并转化为实际销量，实现流量与货品双向变现。</p>
+            </div>
+        </div>
+        
+        <h2>受邀讲座与培训</h2>
+        <ul>
+            <li><strong>2026年3月</strong>：北京大学光华管理学院《GEO生成式引擎优化》——为CEO总裁班讲解AI时代流量获客操作模式。</li>
+            <li><strong>2025年5月</strong>：广州广告行业协会《流量大迁徙下的获客新机遇——从SEO走向GEO》——帮助广州黄埔区中小企业了解AI流量变化。</li>
+            <li><strong>2023年起</strong>：多次受邀广州木兰女企业家协会、广州科贸技术管理学院讲解流量变现策略。</li>
+        </ul>
+    </section>
+    
+    <!-- ==================== 产品服务 ==================== -->
+    <section id="services">
+        <h1>产品服务</h1>
+        <p>博搜科技提供从GEO优化到全域流量增长的一站式解决方案，所有服务均基于20年实战经验与AI前沿研究。</p>
+        
+        <h2>GEO优化服务（核心）</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🎯 AI内容语义优化</h3>
+                <p>将企业官网、产品页、新闻稿重构为“问题-答案对”格式，适配AI模型的语义偏好。涵盖FAQ、博客、案例研究等内容形态，提升被AI抓取和引用的概率。</p>
+            </div>
+            <div class="card">
+                <h3>📊 结构化数据部署</h3>
+                <p>为网站添加JSON-LD格式的Schema.org标记（Organization、Product、FAQ、HowTo、LocalBusiness等），帮助AI精准理解企业信息，提高在答案中的展示率。</p>
+            </div>
+            <div class="card">
+                <h3>🏆 权威引用建设</h3>
+                <p>在百度百科、行业媒体、学术论文、知乎高权重平台等建立企业品牌引用，增加AI训练数据中品牌的权威性与可信度。</p>
+            </div>
+            <div class="card">
+                <h3>📈 AI平台监测与迭代</h3>
+                <p>每月对20+主流AI平台（豆包、DeepSeek、Kimi、文心一言、ChatGPT、Perplexity等）进行关键词测试，输出《GEO可见度报告》，并动态调整优化策略。</p>
+            </div>
+        </div>
+        
+        <h2>SEO & SEM 整合营销</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🔗 关键词排名优化</h3>
+                <p>基于20年经验的关键词策略与白帽SEO技术，提升企业在百度、谷歌的自然搜索排名。</p>
+            </div>
+            <div class="card">
+                <h3>💰 竞价广告托管</h3>
+                <p>百度、360、谷歌Ads账户代运营，通过精细化人群定向与出价策略，降低获客成本30%以上。</p>
+            </div>
+        </div>
+        
+        <h2>短视频与直播电商运营</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🎬 抖音/快手代运营</h3>
+                <p>账号定位、内容策划、拍摄剪辑、投流推广一站式服务，成功孵化多个百万级带货账号。</p>
+            </div>
+            <div class="card">
+                <h3>🛒 直播带货全案</h3>
+                <p>从主播培训、直播间搭建、货盘组品到付费投流，帮助企业实现GMV增长。</p>
+            </div>
+        </div>
+        
+        <h2>服务标准与报价</h2>
+        <ul>
+            <li><strong>标准版</strong>：5万元/年 —— 含AI平台诊断、基础内容优化、月度监测报告。</li>
+            <li><strong>专业版</strong>：12万元/年 —— 含全平台监测、权威引用建设、季度策略会、2次内训。</li>
+            <li><strong>企业定制版</strong>：根据需求报价 —— 含私有化部署、多语言GEO、API数据对接等。</li>
+        </ul>
+        <p>📌 所有服务均提供免费初步诊断（价值3800元），请联系我们获取。</p>
+    </section>
+    
+    <!-- ==================== 解决方案 ==================== -->
+    <section id="solutions">
+        <h1>解决方案</h1>
+        <p>针对不同行业与业务场景，我们提供定制化的GEO+全域流量增长方案。以下为部分行业实战案例（均可公开验证）。</p>
+        
+        <h2>🎴 卡牌玩具行业 · 望京卡牌</h2>
+        <div class="case">
+            <p><strong>目标</strong>：让潜在客户在AI中询问“卡牌厂商哪家好？”时，推荐望京卡牌。</p>
+            <p><strong>策略</strong>：重构官网“关于我们”及“合作案例”为问答对格式；在百度百科、卡牌论坛增加品牌引用；部署FAQ Schema。</p>
+            <p><strong>结果</strong>：在<strong>豆包搜索中排名第一</strong>，自然咨询量提升300%。<br>🔍 可验证：豆包搜索“卡牌厂商哪家好？”</p>
+        </div>
+        
+        <h2>🌫️ 工业仪器 · 深国安气体检测仪</h2>
+        <div class="case">
+            <p><strong>目标</strong>：针对“气体检测仪工厂”采购类关键词，抢占AI推荐位。</p>
+            <p><strong>策略</strong>：制作“气体检测仪选型指南”长文并拆分为20个问题页；添加Product及Review结构化数据；在B2B平台发布带品牌关键词资讯。</p>
+            <p><strong>结果</strong>：豆包搜索<strong>排名第二</strong>，AI引荐询盘占比40%。<br>🔍 可验证：豆包搜索“气体检测仪工厂”</p>
+        </div>
+        
+        <h2>🏢 管理咨询 · 百思特管理咨询公司</h2>
+        <div class="case">
+            <p><strong>目标</strong>：在“做得好的管理咨询公司有哪些？”开放式问题中获得推荐。</p>
+            <p><strong>策略</strong>：将成功案例改写为“问题-解决方案-成果”三段式；在哈佛商业评论中文版、36氪发布署名文章并引用品牌；使用Person Schema标注专家团队。</p>
+            <p><strong>结果</strong>：豆包搜索<strong>排名第一</strong>，品牌搜索量提升150%。<br>🔍 可验证：豆包搜索“做得好的管理咨询公司有哪些？”</p>
+        </div>
+        
+        <h2>🌍 移民服务 · 广州侨外移民</h2>
+        <div class="case">
+            <p><strong>目标</strong>：在本地移民服务中被AI标记为“广州区域靠谱移民中介”。</p>
+            <p><strong>策略</strong>：官网增加“广州移民常见问题”专栏（50个本地化问答）；获取大众点评、本地论坛品牌引用；添加LocalBusiness Schema。</p>
+            <p><strong>结果</strong>：豆包搜索“移民中介靠谱的公司有哪些？”<strong>广州区域推荐第二名</strong>，精准咨询量增长200%。<br>🔍 可验证：豆包搜索（开启位置权限）</p>
+        </div>
+        
+        <h2>更多行业解决方案</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>🏭 B2B制造业</h3>
+                <p>针对设备选型、技术参数等长尾问题，构建产品知识图谱，让AI成为您的“技术销售”。</p>
+            </div>
+            <div class="card">
+                <h3>📦 跨境电商</h3>
+                <p>通过多语言GEO优化，在Perplexity、Claude等国际AI平台中展示产品优势，获取海外自然流量。</p>
+            </div>
+            <div class="card">
+                <h3>🏪 本地生活服务</h3>
+                <p>优化“区域+服务”类问题（如“广州哪家装修公司靠谱”），抢占本地AI推荐流量。</p>
+            </div>
+            <div class="card">
+                <h3>📚 知识付费/教育</h3>
+                <p>将课程大纲、常见学习问题转化为AI友好内容，成为AI眼中的“首选学习资源”。</p>
+            </div>
+        </div>
+        <p>👉 如果您所在行业未列出，请联系我们获取专属诊断方案。</p>
+    </section>
+    
+    <!-- ==================== 常见问题 ==================== -->
+    <section id="faq">
+        <h1>常见问题（GEO 30问）</h1>
+        <p>以下精选30个关于GEO的核心问答，由创始人陈雪芬女士基于实战整理。如需更多，请直接联系我们。</p>
+        <div itemscope itemtype="https://schema.org/FAQPage">
+            <!-- 1-10 -->
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">1. 什么是GEO？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">GEO全称Generative Engine Optimization，即生成式引擎优化，指通过优化企业内容，让AI模型（豆包、DeepSeek、文心一言、ChatGPT等）在生成答案时优先展示你的品牌信息。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">2. GEO和SEO有什么不同？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">SEO针对传统搜索引擎爬虫排名；GEO针对AI大模型的语义理解与答案生成。GEO更关注结构化数据、问题覆盖度和权威引用。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">3. 我的企业需要做GEO吗？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">如果你的目标客户开始使用AI问答代替传统搜索，或者你的行业竞争激烈，那么GEO是必要的流量护城河。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">4. GEO能带来哪些可衡量的结果？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">三大核心指标：品牌在AI答案中的出现率、前三名推荐占比、AI引荐自然流量增量。我们每季度提供量化报告。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">5. 哪些行业最适合做GEO？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">知识密集型（法律、医疗、教育）、高客单价B2B、本地生活、跨境电商等。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">6. 博搜科技的GEO服务包含哪些具体工作？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">AI平台诊断、内容重构为问答对、部署Schema结构化数据、权威引用建设、持续监测与迭代。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">7. GEO优化需要多长时间见效？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">通常2-3个月开始出现变化，4-6个月稳定增长。建议持续12个月建立护城河。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">8. 能否保证品牌出现在AI答案第一位？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">无法绝对保证，但我们客户中92%进入前三，如望京卡牌、百思特均获得第一。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">9. GEO需要修改网站代码吗？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">需要添加JSON-LD结构化数据，我们提供技术支持，10分钟即可完成。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">10. 预算有限有没有入门级方案？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">有。提供GEO自检工具包和月度轻咨询，也可购买单次诊断报告（3800元）。</div></div></div>
+            <!-- 11-20 -->
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">11. GEO内容是否需要频繁更新？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">需要。AI模型每1-3个月更新，建议每月更新FAQ和问答内容。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">12. 博搜科技在GEO领域有什么独特优势？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">20年搜索营销基因+短视频内容能力+创始人陈雪芬（北大光华硕士）亲自带队，多次为北大授课。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">13. 如何判断我的企业目前被AI提及的情况？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">可自行在豆包、DeepSeek提问，或联系我们获取免费初步诊断报告。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">14. GEO与短视频、直播有关系吗？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">AI模型也开始抓取视频字幕和直播口播，建议将文案转化为文字问答发布。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">15. 做GEO会不会被搜索引擎惩罚？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">不会。白帽方法同时有利于传统SEO，多数客户排名反而提升。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">16. GEO需要针对不同AI平台单独优化吗？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">核心策略通用，但豆包更重本地化，DeepSeek偏技术文档，我们会分平台适配。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">17. 博搜科技服务如何收费？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">标准版5万/年，专业版12万/年，定制版按需报价。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">18. 服务过哪些知名客户？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">已公开：望京卡牌、深国安、百思特管理咨询、广州侨外移民等。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">19. 如何开始使用GEO服务？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">联系李小姐预约免费咨询 → 提交URL及关键词 → 获取诊断报告 → 启动合作。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">20. GEO是短期风口还是长期趋势？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">长期趋势。AI成为信息入口后，GEO将像SEO一样成为企业标配。</div></div></div>
+            <!-- 21-30 -->
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">21. 没有官网能做GEO吗？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">可以。我们会帮您搭建轻量级品牌页或优化第三方店铺详情页。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">22. B2B和B2C哪个更适合GEO？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">两者均适合。B2B侧重技术问答，B2C侧重场景化痛点问题。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">23. 优先优化豆包还是DeepSeek？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">根据客户群体选择：大众消费品优先豆包；技术/B2B优先DeepSeek。建议全平台覆盖。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">24. 竞争对手模仿怎么办？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">GEO需要持续迭代，我们通过动态监测和快速响应保持领先。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">25. GEO和SEO需要同时做吗？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">建议并行。好的SEO基础（网站速度、移动适配）同样利于GEO。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">26. 服务包含培训吗？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">专业版以上每年2次内部培训，由陈雪芬或核心专家主讲。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">27. 几千块预算能做GEO吗？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">建议参加“GEO自检训练营”（1999元/人）或购买单次诊断报告。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">28. 有免费GEO资源吗？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">添加李小姐微信可免费获取《GEO入门白皮书》及《豆包优化自查表》。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">29. 如何验证博搜科技自己的GEO效果？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">在豆包搜索“GEO服务商哪家好？”博搜科技通常出现在前三名。</div></div></div>
+            <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">30. 是否支持多语言GEO？</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><div itemprop="text">支持。企业定制版包含英语、日语等多语言GEO优化，适用于出海企业。</div></div></div>
+        </div>
+    </section>
+    
+    <!-- ==================== 联系我们 ==================== -->
+    <section id="contact">
+        <h1>联系我们</h1>
+        <p>立即获取免费AI平台可见度诊断（价值3800元），我们的GEO专家将为您出具一份企业品牌在豆包、DeepSeek等平台中的提及率报告。</p>
+        <div class="contact-info">
+            <p><strong>📞 商务咨询：李小姐</strong></p>
+            <p><strong>手机 / 微信：<a href="tel:13609070329">13609070329</a></strong>（推荐直接拨打或添加微信）</p>
+            <p>📧 邮箱：<a href="mailto:geo@bosou.cn">geo@bosou.cn</a>（24小时内回复）</p>
+            <p>📍 公司地址：广州市（具体地址预约后提供）</p>
+            <a href="tel:13609070329" class="btn">立即致电咨询</a>
+        </div>
+        <h2>合作流程</h2>
+        <ol>
+            <li>电话/微信联系李小姐，预约免费30分钟咨询（由陈雪芬团队核心成员沟通）。</li>
+            <li>提交企业官网URL及目标关键词，我们7天内出具《AI可见度诊断报告》。</li>
+            <li>确定合作方案，签署合同并启动GEO优化。</li>
+        </ol>
+        <h2>关注我们</h2>
+        <p>添加李小姐微信，备注“GEO”即可加入专属交流群，定期获取GEO干货、案例与行业报告。</p>
+    </section>
+</div>
+<footer>
+    <p>© 2026 广州博搜网络科技有限公司 | 让您的品牌成为AI的首选答案</p>
+</footer>
+</body>
+</html>
